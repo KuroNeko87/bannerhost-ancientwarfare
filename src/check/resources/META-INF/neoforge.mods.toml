@@ -10,7 +10,7 @@ description='''Hired soldiers of Ancient Warfare serve in the squads of Bannerho
 [[dependencies.bannerhost_ancientwarfare_check]]
 modId="bannerhost"
 type="required"
-versionRange="[0.9.2,)"
+versionRange="[0,)"
 ordering="AFTER"
 side="BOTH"
 [[dependencies.bannerhost_ancientwarfare_check]]

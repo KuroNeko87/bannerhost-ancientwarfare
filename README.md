@@ -21,7 +21,7 @@ Everything about hiring, food, wages, death and revival stays with Ancient Warfa
 | | |
 |---|---|
 | Minecraft 1.21.1, NeoForge 21.1 | |
-| Bannerhost **with its public API** | Today only from the branch `feature/public-command-api`. The published 0.9.2 does not have it |
+| Bannerhost **with its public API** | 1.1.0-alpha.1, today only from the branch `feature/public-command-api`. The release line, up to 1.0.0, does not have it |
 | Ancient Warfare 2 for 1.21.1 | From 3.0.0-alpha.10 on |
 
 [Which versions exactly](docs/COMPATIBILITY.md). With a version that is too old the game starts, the log says what is missing, and the bridge does nothing.
