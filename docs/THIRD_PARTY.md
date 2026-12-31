@@ -5,7 +5,7 @@ The jar contains nothing but the code in `src/main` and the license. This is a r
 | Project | License | How it is used |
 |---|---|---|
 | [Bannerhost](https://github.com/KuroNeko87/bannerhost) by KuroNeko87 | GPL-3.0-only | Its public API is called. Needed in the game |
-| [Ancient Warfare 2, port to 1.21.1](https://github.com/KuroNeko87/ancientwarfare2), after Ancient Warfare 2 by Shadowmage, P3pp3rF1y and contributors, and its fork Tweaked. Its CHANGES.md names everybody | GPL-3.0-or-later | Its public class `HiredPeople` is called. Needed in the game |
+| [Ancient Warfare 2, port to 1.21.1](https://github.com/KuroNeko87/ancientwarfare2), after Ancient Warfare 2 by Shadowmage, P3pp3rF1y and contributors, and its fork Tweaked. Its CHANGES.md names everybody | GPL-3.0-or-later | Its public classes `HiredPeople` and `HiredOrders` are called. Needed in the game |
 | [NeoForge](https://neoforged.net) | LGPL-2.1 | Mod loader |
 | [ModDevGradle](https://github.com/neoforged/ModDevGradle), Gradle | LGPL-2.1, Apache-2.0 | Building. The Gradle wrapper is in this repository |
 

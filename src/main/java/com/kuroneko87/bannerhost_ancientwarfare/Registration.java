@@ -22,5 +22,5 @@ public final class Registration {
         var type = (EntityType<? extends PathfinderMob>) BuiltInRegistries.ENTITY_TYPE.getOptional(HIRED).orElse(null);
         if (type == null) Bridge.LOG.error("This Ancient Warfare has no {}. The bridge does nothing.", HIRED); else soldiers(e, type);
     }
-    private static <T extends PathfinderMob> void soldiers(RegisterUnitsEvent e, EntityType<T> type) { var a = new HiredSoldier<T>(); e.unit(SOLDIER, type, a).person(a).combat(a); }
+    private static <T extends PathfinderMob> void soldiers(RegisterUnitsEvent e, EntityType<T> type) { var a = new HiredSoldier<T>(); e.unit(SOLDIER, type, a).person(a).combat(a).formation(a); }
 }

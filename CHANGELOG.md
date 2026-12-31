@@ -2,6 +2,16 @@
 
 The bridge has version numbers of its own. They say nothing about the versions of the two mods it connects, see [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
 
+## 0.2.0, 2026-12-31, experimental, not released
+
+- Orders: follow, go, guard, attack, and everything Bannerhost makes of them, such as retreat, regroup, formations, patrol and garrison. They go through `HiredOrders`, the public interface of Ancient Warfare.
+- What a player points at is attacked at once, even if he is fighting somebody else. On duties such as patrols he finishes his fight first.
+- The baton, a new owner or being told by hand to follow takes him back. He then waits until the horn calls him again.
+- Hunger, and enemies he will not harm, are shown as reasons.
+- Places in formations by what he holds: shield, sword, long weapon, bow. Medics stand behind.
+- The army screen says "Packed" and "Fallen", and whoever is dead for good leaves the roster.
+- Needs an Ancient Warfare with `HiredOrders`. With an older one the bridge does nothing. Places on the roster are kept until then.
+
 ## 0.1.0, 2026-12-31, experimental, not released
 
 - Hired soldiers of Ancient Warfare can be taken into Bannerhost's army with the Command Horn and have a place in a squad.

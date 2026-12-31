@@ -1,1 +1,6 @@
-{ "bannerhost_ancientwarfare.no_orders": "Listens to his baton only" }
+{
+  "bannerhost_ancientwarfare.hungry": "Hungry",
+  "bannerhost_ancientwarfare.not_him": "Will not attack that one",
+  "bannerhost_ancientwarfare.refused": "Cannot do that now",
+  "bannerhost_ancientwarfare.other_task": "Has orders from elsewhere"
+}
