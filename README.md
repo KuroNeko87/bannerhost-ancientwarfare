@@ -26,7 +26,7 @@ Everything about hiring, food, wages, death and revival stays with Ancient Warfa
 |---|---|
 | Minecraft 1.21.1, NeoForge 21.1 | |
 | Bannerhost **with its public API** | 1.1.0-alpha.1, today only from the branch `feature/public-command-api`. The release line, up to 1.0.0, does not have it |
-| Ancient Warfare 2 for 1.21.1 **with `HiredOrders`** | From commit `01d019a` on. The published alpha 12 does not have it yet |
+| Ancient Warfare 2 for 1.21.1 **with `HiredOrders`** | 3.0.0-alpha.12.1 or later. Builds called alpha 12 do not have it, or an early form of it |
 
 [Which versions exactly](docs/COMPATIBILITY.md). With a version that is too old the game starts, the log says what is missing, and the bridge does nothing.
 
@@ -53,7 +53,7 @@ The jar is in `build/libs`. The same sources give the same file, byte for byte. 
 ./gradlew interopTest
 ```
 
-starts a real server with both real mods, plays 49 checks, stops it, and starts a second one that has to find everybody again, with their orders. [What is checked](docs/TESTS.md).
+starts a real server with both real mods, plays 61 checks, stops it, and starts a second one that has to find everybody again, with their orders. [What is checked](docs/TESTS.md).
 
 ## More
 

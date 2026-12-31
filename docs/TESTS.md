@@ -16,6 +16,10 @@
 | Attack, another enemy at once, retreat, back into line when the enemy is gone | Orders |
 | With "hold position" the swords do not run back to the enemy | Orders |
 | Regroup, patrol, garrison | Duties |
+| A1: a holding archer who sees an enemy goes along when the place moves, and shoots from there | Repaired in Ancient Warfare |
+| A2: in place nobody goes on looking for a way, three formations | Repaired in Ancient Warfare |
+| A3: enemies 30 blocks from the post are left alone, one at 18 is fought, afterwards they come back. An order to attack has no limit | Repaired in Ancient Warfare |
+| A4: packed is known at once | Repaired in Ancient Warfare |
 | Baton, horn and "follow me" by hand, ten times to and fro in both directions | The last word counts |
 | An old order taken back does not end the new one | Old messages |
 | Hungry, and fed again | His own needs |

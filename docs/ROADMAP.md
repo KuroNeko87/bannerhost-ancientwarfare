@@ -9,7 +9,7 @@
 
 ## Before the first public release
 
-1. The military interface of Ancient Warfare is implemented and tested, and 0.2.0 uses it. **Done on 2026-12-31.** Still missing: a published version of Ancient Warfare that contains it.
+1. The military interface of Ancient Warfare is implemented and tested, and 0.2.0 uses it. **Done on 2026-12-31.** Ancient Warfare 3.0.0-alpha.12.1 contains it. Still missing: that version, or a later one, published for players.
 2. Bannerhost's API is in a published version.
 3. Tests: baton and horn in quick alternation, orders during hunger, packing, sale, death and restart with an order (**done**), both mods with a real client (open).
 4. A player has used it in an ordinary game.

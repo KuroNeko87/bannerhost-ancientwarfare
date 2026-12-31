@@ -10,6 +10,7 @@ The bridge has version numbers of its own. They say nothing about the versions o
 - Hunger, and enemies he will not harm, are shown as reasons.
 - Places in formations by what he holds: shield, sword, long weapon, bow. Medics stand behind.
 - The army screen says "Packed" and "Fallen", and whoever is dead for good leaves the roster.
+- Made for Ancient Warfare 3.0.0-alpha.12.1, in which guards stay within 24 blocks of their post, archers keep up with a formation that holds its places, and nobody searches for a path without end.
 - Needs an Ancient Warfare with `HiredOrders`. With an older one the bridge does nothing. Places on the roster are kept until then.
 
 ## 0.1.0, 2026-12-31, experimental, not released
