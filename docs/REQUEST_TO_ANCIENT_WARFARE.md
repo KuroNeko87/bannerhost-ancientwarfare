@@ -1,6 +1,6 @@
 # What the bridge needs from Ancient Warfare
 
-State on 2026-12-31. The bridge runs with Ancient Warfare 3.0.0-alpha.12 as it is, 11 of 11 checks on a real server: hired soldiers stand on Bannerhost's roster with their person, keep their squad through packing, come back to it in a new body, copies are strangers, and a sale ends the assignment. **They cannot be given orders**, because there is no public place for them.
+State on 2026-12-31. The bridge runs with Ancient Warfare 3.0.0-alpha.12 as it is, 15 of 15 checks on real servers: hired soldiers stand on Bannerhost's roster with their person, keep their squad through packing, come back to it in a new body, copies are strangers, and a sale ends the assignment. **They cannot be given orders**, because there is no public place for them.
 
 This is the interface for soldiers that [X-01](https://github.com/KuroNeko87/ancientwarfare2/blob/port/1.21.1/docs/MODERNIZATION_BACKLOG.md) describes as requirements, written out. It names no other mod and is as useful to anybody else. Names are proposals.
 

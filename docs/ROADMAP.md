@@ -1,0 +1,23 @@
+# Roadmap
+
+| Version | Content | Waits for |
+|---|---|---|
+| **0.1.0** | Soldiers on the roster, identity, ownership, rights | Done, experimental |
+| 0.2.0 | Orders: follow, guard, attack, places in formations, status and refusal with reasons. The baton always takes command back | [HiredOrders](REQUEST_TO_ANCIENT_WARFARE.md) in Ancient Warfare |
+| 0.3.0 | Friend and foe: Ancient Warfare's factions and standings are heard by Bannerhost | 0.2.0 |
+| 1.0.0 | First public release | Everything below |
+
+## Before the first public release
+
+1. The military interface of Ancient Warfare is implemented and tested, and 0.2.0 uses it.
+2. Bannerhost's API is in a published version.
+3. Tests: baton and horn in quick alternation, orders during hunger, packing, sale, death and restart with an order, both mods with a real client.
+4. A player has used it in an ordinary game.
+
+Until then there are no releases and no jars on mod pages.
+
+## What stays as it is
+
+- A mod of its own with version numbers of its own. Neither core mod depends on it or on the other.
+- Ancient Warfare alone decides about its people and their lives. Bannerhost alone decides about squads. The bridge only passes on.
+- Nothing is saved here, and no goals or data of other mods are touched.

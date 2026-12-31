@@ -1,0 +1,11 @@
+# Changes
+
+The bridge has version numbers of its own. They say nothing about the versions of the two mods it connects, see [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
+
+## 0.1.0, 2026-12-31, experimental, not released
+
+- Hired soldiers of Ancient Warfare can be taken into Bannerhost's army with the Command Horn and have a place in a squad.
+- They keep it through packing, falling and restarts, by the identity that Ancient Warfare gives them. Copies are strangers, sales end the service.
+- Rights are Ancient Warfare's: owner and teams, asked each time.
+- With a core mod that is too old the bridge does nothing and says so.
+- **Not in it:** orders. See [docs/LIMITATIONS.md](docs/LIMITATIONS.md).

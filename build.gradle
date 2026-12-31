@@ -6,26 +6,62 @@ group = 'com.kuroneko87'; version = "${minecraft_version}-${mod_version}"
 base { archivesName = 'bannerhost-ancientwarfare' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+// The same sources give the same file, byte for byte.
+tasks.withType(AbstractArchiveTask).configureEach { preserveFileTimestamps = false; reproducibleFileOrder = true }
 
 sourceSets { check { compileClasspath += main.output; runtimeClasspath += main.output } }
+
+// -PcheckIn=run-other keeps the checks of another combination of versions apart.
+def place = findProperty('checkIn') ?: 'run-check'
 
 neoForge {
     version = neoforge_version
     addModdingDependenciesTo sourceSets.check
     mods { bannerhost_ancientwarfare { sourceSet sourceSets.main }; bannerhost_ancientwarfare_check { sourceSet sourceSets.check } }
     runs {
-        // gradlew runCheck: a real server with both mods in run-check/mods. Plays the checks and stops.
-        check { server(); programArgument '--nogui'; gameDirectory = file('run-check'); loadedMods = [mods.bannerhost_ancientwarfare, mods.bannerhost_ancientwarfare_check]; jvmArgument '-Xmx2G' }
+        // A real server with both mods in run-check/mods. Plays the checks and stops.
+        ['write', 'read', 'idle'].each { part ->
+            "check_$part" { server(); programArgument '--nogui'; gameDirectory = file(place); systemProperty 'bridge.check', part; loadedMods = [mods.bannerhost_ancientwarfare, mods.bannerhost_ancientwarfare_check]; jvmArgument '-Xmx2G' }
+        }
     }
 }
 
+repositories { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } } }
+configurations { bannerhostNeeds { transitive = false } }
+
+def api = "libs/bannerhost-api-1.21.1-${bannerhost_api}.jar", core = "libs/bannerhost-1.21.1-${bannerhost}.jar", war = "libs/ancientwarfare-1.21.1-${ancient_warfare}.jar"
 dependencies {
     // Public interfaces only. Neither mod is contained in the jar.
-    compileOnly files("libs/bannerhost-api-1.21.1-${bannerhost_api}.jar", "libs/ancientwarfare-1.21.1-${ancient_warfare}.jar")
-    checkCompileOnly files("libs/bannerhost-1.21.1-${bannerhost}.jar", "libs/ancientwarfare-1.21.1-${ancient_warfare}.jar")
+    compileOnly files(api, war)
+    checkCompileOnly files(core, war)
+    // Only to compile Bannerhost itself in tools/prepare.sh
+    bannerhostNeeds 'maven.modrinth:better-combat:2.4.0+1.21.1-neoforge', 'maven.modrinth:playeranimator:2.0.4+1.21.1-forge', 'maven.modrinth:cloth-config:15.0.166+neoforge',
+            'maven.modrinth:spell-engine:1.10.9+1.21.1-neoforge', 'maven.modrinth:spell-power:1.6.0+1.21.1-neoforge', 'maven.modrinth:curios:9.6.1+1.21.1',
+            'maven.modrinth:numismatic-overhaul-reforged-again:2.0.1', 'maven.modrinth:owo-lib:0.12.15.6-beta.1+1.21'
 }
-tasks.register('checkMods', Copy) { from('libs') { include "bannerhost-1.21.1-${bannerhost}.jar", "ancientwarfare-1.21.1-${ancient_warfare}.jar" }; into 'run-check/mods' }
-tasks.matching { it.name == 'runCheck' }.configureEach { dependsOn 'checkMods' }
+tasks.register('bannerhostLibraries', Copy) {
+    from configurations.bannerhostNeeds; into 'build/deps/bannerhost/libs'
+    // The names that Bannerhost's build asks for
+    def names = ['better-combat': 'bettercombat-neoforge-2.4.0+1.21.1', 'playeranimator': 'player-animation-lib-forge-2.0.4+1.21.1', 'cloth-config': 'cloth-config-15.0.166-neoforge', 'spell-engine': 'spell_engine-neoforge-1.10.9+1.21.1',
+                 'spell-power': 'spell_power-neoforge-1.6.0+1.21.1', 'curios': 'curios-neoforge-9.6.1-1.21.1', 'numismatic-overhaul': 'numismaticoverhaul-1.21.1-2.0.1', 'owo-lib': 'owo-lib-neoforge-0.12.15.6-beta.1+1.21']
+    rename { f -> names.find { f.startsWith(it.key) }?.value?.plus('.jar') ?: f }
+}
+
+tasks.register('checkMods', Sync) { from(core, war); into "$place/mods" }
+def fresh = tasks.register('checkWorld', Delete) { delete "$place/world", "$place/results.txt"; doLast { mkdir place; file("$place/eula.txt").text = 'eula=true\n'; file("$place/server.properties").text = 'online-mode=false\nlevel-type=minecraft\\:flat\ngenerate-structures=false\nspawn-monsters=false\nserver-port=25671\nmax-tick-time=-1\n' } }
+tasks.matching { it.name == 'runCheck_write' }.configureEach { dependsOn 'checkMods', fresh }
+// Put core mods that are too old into mods of that folder by hand, then: gradlew -PcheckIn=run-old checkWorld runCheck_idle
+tasks.matching { it.name == 'runCheck_idle' }.configureEach { mustRunAfter fresh }
+tasks.matching { it.name == 'runCheck_read' }.configureEach { mustRunAfter 'runCheck_write'; dependsOn 'checkMods' }
+/** Both real mods and the bridge: one server that plays, a second one that finds everything again. */
+tasks.register('interopTest') {
+    group = 'verification'; dependsOn 'runCheck_write', 'runCheck_read'
+    doLast {
+        def r = file("$place/results.txt"), l = r.exists() ? r.readLines() : []
+        l.each { println it }
+        if (l.count { it.startsWith('RESULT') } != 2 || l.any { it.startsWith('FAIL') }) throw new GradleException('The bridge does not work as it should')
+    }
+}
 
 processResources { inputs.property 'v', mod_version; filesMatching('META-INF/neoforge.mods.toml') { expand mod_version: mod_version } }
-jar { from 'LICENSE' }
+jar { from 'LICENSE', 'NOTICE'; manifest { attributes('Implementation-Version': project.version) } }
