@@ -1,13 +1,14 @@
 # What does not work
 
-State of 0.2.0.
+State of 0.3.0.
 
 | | Why | When |
 |---|---|---|
 | Covering a retreat | Archers of Ancient Warfare go with the others. Only Bannerhost's own cover them | Not planned |
 | Workers, priests, couriers, traders, bards | They are no soldiers, and stay with Ancient Warfare | Not planned |
 | NPCs of factions | They belong to nobody who could take them in | Not planned |
-| Factions of Ancient Warfare as friends or enemies of Bannerhost's soldiers | Bannerhost asks for this through its API, the bridge does not answer yet | 0.3.0 |
+| Factions, such as brigands | Bannerhost's soldiers are neutral to them, whatever they think of the owner, until one strikes. Factions do not see Bannerhost's soldiers as anybody's people | [Asked for](REQUEST_TO_ANCIENT_WARFARE.md), then 0.4.0 |
+| Ancient Warfare's people as friends of Bannerhost's soldiers | They do not know whose those are. Medics do not heal them | The same |
 | Morale, ranks, promotion, equipment by Bannerhost | His level and equipment are Ancient Warfare's | Not planned |
 | Vehicles and siege machines | They do not exist in the port yet | Open |
 

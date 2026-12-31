@@ -4,7 +4,8 @@
 |---|---|---|
 | **0.1.0** | Soldiers on the roster, identity, ownership, rights | Done, experimental |
 | **0.2.0** | Orders: follow, guard, attack, places in formations, status and refusal with reasons. The baton always takes command back | Done, experimental |
-| 0.3.0 | Friend and foe: Ancient Warfare's factions and standings are heard by Bannerhost | Nothing |
+| **0.3.0** | Friend and foe among players: whose the hired people are, teams, allies, protected land | Done, experimental |
+| 0.4.0 | Factions and their standings, and Ancient Warfare's people knowing whose Bannerhost's soldiers are | [Two small questions](REQUEST_TO_ANCIENT_WARFARE.md) Ancient Warfare has to answer publicly |
 | 1.0.0 | First public release | Everything below |
 
 ## Before the first public release

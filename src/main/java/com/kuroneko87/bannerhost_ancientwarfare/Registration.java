@@ -20,7 +20,7 @@ public final class Registration {
     @SuppressWarnings("unchecked")
     private static void register(RegisterUnitsEvent e) {
         var type = (EntityType<? extends PathfinderMob>) BuiltInRegistries.ENTITY_TYPE.getOptional(HIRED).orElse(null);
-        if (type == null) Bridge.LOG.error("This Ancient Warfare has no {}. The bridge does nothing.", HIRED); else soldiers(e, type);
+        if (type == null) Bridge.LOG.error("This Ancient Warfare has no {}. The bridge does nothing.", HIRED); else { soldiers(e, type); e.allegiance(Belonging.ID, new Belonging()); }
     }
     private static <T extends PathfinderMob> void soldiers(RegisterUnitsEvent e, EntityType<T> type) { var a = new HiredSoldier<T>(); e.unit(SOLDIER, type, a).person(a).combat(a).formation(a); }
 }

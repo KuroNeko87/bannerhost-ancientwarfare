@@ -2,6 +2,7 @@
 package com.kuroneko87.bannerhost_ancientwarfare_check;
 
 import com.kuroneko87.bannerhost.api.BannerhostApi;
+import com.kuroneko87.bannerhost.api.diplomacy.Relationship;
 import com.kuroneko87.bannerhost.api.unit.*;
 import com.kuroneko87.bannerhost.api.order.MilitaryOrder;
 import com.kuroneko87.bannerhost.foreign.*;
@@ -19,7 +20,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
-import net.shadowmage.ancientwarfare.core.access.Owner;
+import net.shadowmage.ancientwarfare.core.access.*;
 import net.shadowmage.ancientwarfare.npc.api.HiredPeople;
 import net.shadowmage.ancientwarfare.npc.AncientWarfareNpc;
 import net.shadowmage.ancientwarfare.npc.entity.*;
@@ -63,6 +64,7 @@ final class Play {
         check("fallen with a town hall he waits for a priest", () -> state() == UnitState.AWAITING_REVIVAL && view().get().squad() == 2);
         step(0, () -> hall.forget()); step(45, () -> {}); check("given up there, he leaves the roster", () -> !serves());
         orders();
+        sides();
         step(0, () -> { a = hire(ann, 0, NpcContractItem.of(HiredKind.COMBAT)); c = hire(ann, 3, NpcContractItem.of(HiredKind.COMBAT)); }); step(3, () -> { person = HiredPeople.personOf(a).orElseThrow(); BannerhostApi.get().enlist(ann, a); squad(4); var keep = person; person = other = HiredPeople.personOf(c).orElseThrow(); BannerhostApi.get().enlist(ann, c); squad(5); person = keep;
             level.setBlockAndUpdate(at.offset(0, 0, 4), net.minecraft.world.level.block.Blocks.CHEST.defaultBlockState()); });
         step(0, () -> { feed(a); alone(a); Command.go(ann, at.offset(9, 0, 9)); }); step(10, () -> {}); check("an order before the restart", () -> order(MilitaryOrder.GUARD) && a.command() == null);
@@ -73,6 +75,26 @@ final class Play {
             try { var t = new net.minecraft.nbt.CompoundTag(); t.putUUID("Here", person); t.putUUID("Packed", other); net.minecraft.nbt.NbtIo.write(t, java.nio.file.Path.of("people.dat")); } catch (java.io.IOException x) { throw new java.io.UncheckedIOException(x); }
             end(); });
     }
+    /** Bannerhost's own soldiers and Ancient Warfare's hired people. None of the latter is on a roster here. */
+    private void sides() {
+        step(0, () -> { a = NpcContractItem.hire(level, NpcContractItem.of(HiredKind.WORKER), at, Owner.of(ann)); b = NpcContractItem.hire(level, NpcContractItem.of(HiredKind.COMBAT), at.offset(3, 0, 0), Owner.of(ben)); a.setNoAi(true); b.setNoAi(true); own = own(ann, 0, 6); his = own(ben, 3, 6); });
+        check("one's own worker is a friend of one's own soldier, both ways", () -> is(own, a, Relationship.ALLY) && is(a, own, Relationship.ALLY) && !BannerhostApi.get().mayHarm(own, a));
+        check("a stranger's soldier is neither friend nor enemy", () -> is(own, b, Relationship.NEUTRAL) && is(his, a, Relationship.NEUTRAL) && is(his, b, Relationship.ALLY));
+        step(0, () -> { var t = server.getScoreboard().addPlayerTeam("red"); server.getScoreboard().addPlayerToTeam("Ann", t); server.getScoreboard().addPlayerToTeam("Ben", t); }); check("in one team they are friends", () -> is(own, b, Relationship.ALLY) && is(b, own, Relationship.ALLY));
+        step(0, () -> server.getPlayerList().remove(ben)); step(5, () -> {}); check("also when Ben is offline", () -> server.getPlayerList().getPlayer(ben.getUUID()) == null && is(own, b, Relationship.ALLY));
+        step(0, () -> { ben = join(2, "Ben"); server.getScoreboard().removePlayerTeam(server.getScoreboard().getPlayerTeam("red")); }); check("without the team no longer", () -> is(own, b, Relationship.NEUTRAL));
+        check("another mod's alliance counts, and one that cannot answer makes nobody an enemy", () -> { war(true); boolean y = is(own, b, Relationship.ENEMY); Access.register("check", (Access.Teams) (sv, x, z) -> Relation.ALLY); y &= is(own, b, Relationship.ALLY); Access.register("check", (Access.Teams) (sv, x, z) -> { throw new IllegalStateException("on purpose"); }); y &= is(own, b, Relationship.NEUTRAL); Access.register("check", (Access.Teams) null); return y & is(own, b, Relationship.ENEMY); });
+        check("at war he may strike him, but not on land that forbids it", () -> { boolean y = BannerhostApi.get().mayHarm(own, b); Access.register("check", (Access.Claims) (l, x, o, w) -> w == Access.Action.FIGHT_PLAYERS ? Verdict.DENY : Verdict.ALLOW); return y && !BannerhostApi.get().mayHarm(own, b) && !BannerhostApi.get().mayHarm(b, own); });
+        step(0, () -> { was = b.getHealth(); own.moveTo(b.getX(), b.getY(), b.getZ() + 1.5); }); step(100, () -> {}); check("there he does not even try", () -> b.getHealth() == was && own.getTarget() == null);
+        step(0, () -> Access.register("check", (Access.Claims) null)); step(100, () -> {}); check("elsewhere he does", () -> b.getHealth() < was || !b.isAlive());
+        check("a monster is an enemy as before, a cow is not", () -> { foe = enemy(9, 9); var cow = EntityType.COW.create(level); boolean y = is(own, foe, Relationship.ENEMY) && is(own, cow, Relationship.NEUTRAL) && is(own, ann, Relationship.ALLY); foe.discard(); return y; });
+        step(0, () -> { war(false); for (var e : List.of(a, b, his)) e.discard(); own.discard(); });
+    }
+    private com.kuroneko87.bannerhost.soldier.Soldier own, his; private float was;
+    private boolean is(Entity x, Entity y, Relationship r) { return BannerhostApi.get().relationship(x, y) == r; }
+    private void war(boolean on) { var A = com.kuroneko87.bannerhost.allegiance.Stance.ENEMY; com.kuroneko87.bannerhost.allegiance.Allegiance.setDiplomacy("player:" + ann.getUUID(), "player:" + ben.getUUID(), on ? A : com.kuroneko87.bannerhost.allegiance.Stance.NEUTRAL); }
+    private com.kuroneko87.bannerhost.soldier.Soldier own(ServerPlayer of, int x, int z) { var s = com.kuroneko87.bannerhost.Bannerhost.SOLDIER.get().create(level); var v = spot(x, z); s.moveTo(v.x, v.y, v.z); s.standing.owner = of.getUUID(); s.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_SWORD)); level.addFreshEntity(s); return s; }
+
     /** Every order, in every direction it can go wrong. */
     private void orders() {
         step(0, () -> { a = man(0, Items.IRON_SWORD); b = man(2, Items.IRON_SWORD); c = man(4, Items.BOW); }); step(3, () -> { person = HiredPeople.personOf(a).orElseThrow(); for (var m : men()) BannerhostApi.get().enlist(ann, m); to(ann, 0, -3); all(); Command.assign(ann, 1); Command.selectNone(ann); Command.select(ann, 1); Command.formation(ann, com.kuroneko87.bannerhost.military.Formation.NONE); });

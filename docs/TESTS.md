@@ -16,6 +16,10 @@
 | Attack, another enemy at once, retreat, back into line when the enemy is gone | Orders |
 | With "hold position" the swords do not run back to the enemy | Orders |
 | Regroup, patrol, garrison | Duties |
+| Worker and soldier of one owner are friends, a stranger's are neutral, in one `/team` friends, also with one player offline, and no longer without the team | Friend and foe |
+| War between two players, another mod's alliance, and a team mod that fails | Friend and foe |
+| Land that forbids fights between players: he does not even try. Elsewhere he strikes | Friend and foe |
+| Monsters and animals as before | Friend and foe |
 | A1: a holding archer who sees an enemy goes along when the place moves, and shoots from there | Repaired in Ancient Warfare |
 | A2: in place nobody goes on looking for a way, three formations | Repaired in Ancient Warfare |
 | A3: enemies 30 blocks from the post are left alone, one at 18 is fought, afterwards they come back. An order to attack has no limit | Repaired in Ancient Warfare |

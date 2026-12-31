@@ -2,6 +2,14 @@
 
 The bridge has version numbers of its own. They say nothing about the versions of the two mods it connects, see [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
 
+## 0.3.0, 2026-12-31, experimental, not released
+
+- Bannerhost knows whose Ancient Warfare's hired people are, workers and traders included, without their being on a roster. One's own are friends, and strangers' share the friends and enemies of their owner.
+- Teams and allies as Ancient Warfare knows them, from `/team`, FTB Teams, Open Parties and Claims and other mods, count between Bannerhost's soldiers and hired people. If a team mod cannot answer, nobody is attacked.
+- Where the server or the land forbids fights between players, Bannerhost's soldiers do not harm the hired people of others either.
+- Needs Bannerhost's API 1.2.
+- Not in it: factions such as brigands. Ancient Warfare has no public way to ask about them yet.
+
 ## 0.2.0, 2026-12-31, experimental, not released
 
 - Orders: follow, go, guard, attack, and everything Bannerhost makes of them, such as retreat, regroup, formations, patrol and garrison. They go through `HiredOrders`, the public interface of Ancient Warfare.

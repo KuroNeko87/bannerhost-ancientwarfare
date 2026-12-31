@@ -4,7 +4,8 @@
 
 | Bridge | Bannerhost | Its API | Ancient Warfare 2 | NeoForge | Result |
 |---|---|---|---|---|---|
-| **0.2.0** | **1.1.0-alpha.1**, `bfe443f` of `feature/public-command-api` | 1.1 | **3.0.0-alpha.12.1**, `6ce133d` | 21.1.269 | Tested 2026-12-31, 65 of 65 |
+| **0.3.0** | **1.1.0-alpha.2**, `ece310b` of `feature/public-command-api` | 1.2 | **3.0.0-alpha.12.1**, `6ce133d` | 21.1.269 | Tested 2026-12-31, 75 of 75 |
+| 0.2.0 | 1.1.0-alpha.1, `bfe443f` of `feature/public-command-api` | 1.1 | 3.0.0-alpha.12.1, `6ce133d` | 21.1.269 | Tested 2026-12-31, 65 of 65 |
 | 0.2.0 | The same | 1.1 | Development build before it, `e1508d9`, still called alpha 12 | 21.1.269 | Works, with [four faults since repaired](REQUEST_TO_ANCIENT_WARFARE.md): 57 of 65 |
 | 0.2.0 | 1.0.0-rc.1, the release line | none | `e1508d9` | 21.1.269 | Game starts, bridge idle. Tested |
 | 0.2.0 | 1.1.0-alpha.1 | 1.1 | Before `01d019a`. Tried with 3.0.0-alpha.9 | 21.1.269 | Game starts, bridge idle. Tested |
